@@ -149,8 +149,8 @@ try {
 
 Set-Location $repoRoot
 
-$specsDir = Join-Path $repoRoot 'specs'
-New-Item -ItemType Directory -Path $specsDir -Force | Out-Null
+$specsDir = Join-Path -Path "$repoRoot" -ChildPath "specs"
+New-Item -ItemType Directory -Path "$specsDir" -Force | Out-Null
 
 # Function to generate branch name with stop word filtering and length filtering
 function Get-BranchName {
@@ -251,21 +251,21 @@ if ($hasGit) {
     Write-Warning "[specify] Warning: Git repository not detected; skipped branch creation for $branchName"
 }
 
-$featureDir = Join-Path $specsDir $branchName
-New-Item -ItemType Directory -Path $featureDir -Force | Out-Null
+$featureDir = Join-Path -Path "$specsDir" -ChildPath "$branchName"
+New-Item -ItemType Directory -Path "$featureDir" -Force | Out-Null
 
-$template = Join-Path $repoRoot '.specify/templates/spec-template.md'
-$specFile = Join-Path $featureDir 'spec.md'
-if (Test-Path $template) {
-    Copy-Item $template $specFile -Force
+$template = Join-Path -Path "$repoRoot" -ChildPath ".specify/templates/spec-template.md"
+$specFile = Join-Path -Path "$featureDir" -ChildPath "spec.md"
+if (Test-Path -Path "$template") {
+    Copy-Item -Path "$template" -Destination "$specFile" -Force
 } else {
-    New-Item -ItemType File -Path $specFile | Out-Null
+    New-Item -ItemType File -Path "$specFile" | Out-Null
 }
 
 # Auto-create history/prompts/<branch-name>/ directory (same as specs/<branch-name>/)
 # This keeps naming consistent across branch, specs, and prompts directories
-$promptsDir = Join-Path $repoRoot 'history' 'prompts' $branchName
-New-Item -ItemType Directory -Path $promptsDir -Force | Out-Null
+$promptsDir = Join-Path -Path "$repoRoot" -ChildPath "history/prompts/$branchName"
+New-Item -ItemType Directory -Path "$promptsDir" -Force | Out-Null
 
 # Set the SPECIFY_FEATURE environment variable for the current session
 $env:SPECIFY_FEATURE = $branchName

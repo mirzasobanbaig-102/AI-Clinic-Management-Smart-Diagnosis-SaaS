@@ -1,55 +1,81 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: N/A -> 1.0.0 (Initial Ratification)
+- List of modified principles:
+    - [PRINCIPLE_1_NAME] -> Clean MVC Architecture
+    - [PRINCIPLE_2_NAME] -> Security & Role-Based Access Control (RBAC)
+    - [PRINCIPLE_3_NAME] -> AI-Enhanced, Non-Blocking Systems
+    - [PRINCIPLE_4_NAME] -> SaaS Layer & Subscription Enforcement
+    - [PRINCIPLE_5_NAME] -> Data-Driven Insights & Analytics
+    - [PRINCIPLE_6_NAME] -> Scalable & Startup-Ready Codebase
+- Added sections:
+    - Tech Stack & Core Modules
+    - Development Workflow & SaaS Rules
+- Removed sections: None
+- Templates requiring updates:
+    - .specify/templates/plan-template.md (✅ aligned via Constitution Check)
+    - .specify/templates/spec-template.md (✅ aligned)
+    - .specify/templates/tasks-template.md (✅ aligned)
+- Follow-up TODOs: None
+-->
+
+# AI Clinic Management + Smart Diagnosis SaaS Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Clean MVC Architecture
+All backend logic MUST follow a strict Model-View-Controller (MVC) pattern. The project structure is organized into `config`, `models`, `controllers`, `routes`, `middleware`, and `utils`. Asynchronous operations MUST use `async/await` with robust `try/catch` blocks and centralized error handling. Hardcoded secrets are FORBIDDEN; all sensitive configuration MUST reside in `.env` files.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Security & Role-Based Access Control (RBAC)
+The system MUST enforce mandatory roles: Admin, Doctor, Receptionist, and Patient. Authentication MUST use `bcrypt` for password hashing and `JWT` with a defined expiry for session management. All sensitive routes MUST be protected by role-aware middleware to ensure strict access control.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. AI-Enhanced, Non-Blocking Systems
+AI capabilities (via Gemini or OpenAI APIs) SHOULD enhance the user experience but MUST NEVER block core system functionality. If an AI service is unavailable or fails, the system MUST return a graceful fallback message. AI features are exclusively available to 'Pro' users and MUST return structured JSON responses containing `possibleConditions`, `riskLevel`, and `suggestedTests`.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. SaaS Layer & Subscription Enforcement
+The application MUST distinguish between 'Free' and 'Pro' subscription plans. The 'Free' plan is limited to a set number of patients and excludes AI features. The 'Pro' plan offers unlimited patients, AI diagnostics, and advanced analytics. These constraints MUST be enforced via API middleware.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Data-Driven Insights & Analytics
+Dashboards MUST provide role-specific insights using `Recharts` or `Chart.js`. 
+- **Admin**: Total patients/doctors, monthly appointments, simulated revenue, and common diagnoses.
+- **Doctor**: Daily appointments, monthly statistics, and prescription counts.
+Analytics MUST be accurate and performant.
 
-### [PRINCIPLE_6_NAME]
+### VI. Scalable & Startup-Ready Codebase
+Implementation MUST prioritize modularity, clear documentation, and deployment readiness. The frontend MUST be responsive, provide clear loading states, and include comprehensive form validation. Logic should be consolidated into clean abstractions to avoid redundancy.
 
+## Tech Stack & Core Modules
 
-[PRINCIPLE__DESCRIPTION]
+### Technology Stack
+- **Database**: MongoDB with Mongoose ODM
+- **Backend**: Node.js with Express framework
+- **Frontend**: React (TypeScript preferred)
+- **Authentication**: JWT & bcrypt
+- **Analytics**: Recharts or Chart.js
+- **AI Integration**: Gemini / OpenAI API
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Core Modules
+1. **Users**: Registration, Login, RBAC, Subscription Management.
+2. **Patients**: CRUD operations, Medical History Timeline.
+3. **Appointments**: Booking, Cancellation, Status tracking (Pending/Confirmed/Completed).
+4. **Prescriptions**: Medication lists, Dosage, Notes, PDF Generation.
+5. **Diagnosis Logs**: Symptom tracking, AI Analysis, Risk Assessment.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Development Workflow & SaaS Rules
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### SaaS Plan Constraints
+- **Free Plan**: Limited patients (e.g., 50), No AI features.
+- **Pro Plan**: Unlimited patients, AI enabled, Advanced Analytics.
+*Plan enforcement MUST happen at the middleware layer before controller execution.*
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### AI Integration Standards
+All AI requests MUST be wrapped in a timeout and error handler. The system MUST remain fully functional for basic tasks even if the AI provider is down.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This constitution is the authoritative source for project standards. All architectural decisions MUST align with these principles. Significant deviations require a formal update to this document and a corresponding version bump.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- **Amendment Procedure**: Principles can be added or modified via PRs that update this file.
+- **Compliance**: All code reviews MUST verify adherence to these principles.
+- **Versioning**: Follows Semantic Versioning (MAJOR.MINOR.PATCH).
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-03-01 | **Last Amended**: 2026-03-01
